@@ -1,0 +1,523 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One Billion Prompts</title>
+<style>
+*{box-sizing:border-box}body{background:#0e0b19;color:#f6f2ff;font:15px Consolas,monospace;margin:0;--mut:#ada4c6;--lime:#baff67;--lil:#bc96ff}button{color:inherit;font:inherit;cursor:pointer;background:#231c35;border:1px solid #433659;border-radius:8px;padding:10px 14px;font-weight:bold;transition:.12s}button:hover:enabled{background:#35284e;border-color:#bf92ff}button:active:enabled{transform:translateY(3px)}button:disabled{cursor:default}header,nav,.row,.stats,.tabs{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{margin:26px auto 22px}main,header{width:min(1120px,94%)}main{margin:auto;display:grid;grid-template-columns:1.19fr 1fr;gap:20px;padding-bottom:35px}#logo{width:min(425px,47vw);image-rendering:pixelated}nav{gap:8px}nav button{font-size:14px}#review{color:#ffc879}section,aside,dialog{border:1px solid #3a304e;background:#181426;border-radius:15px;overflow:hidden}section{position:relative;text-align:center}.sky{background:linear-gradient(#20163d,#422079 60%,#ad54bf);position:relative;height:383px;isolation:isolate}#art{width:100%;height:100%;position:absolute;inset:0;image-rendering:pixelated;z-index:-1}.label,small{font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut)}.sky .label{padding-top:23px;color:#d3bcfa}#count{font-weight:bold;font-size:clamp(40px,4.6vw,66px);letter-spacing:-3px;line-height:1.12;text-shadow:0 3px #301f50,0 0 6px #160f30,0 0 10px #160f30}.rates{color:#e4d8ff;font-size:14px}.rates b{color:var(--lime)}#gen{position:absolute;bottom:21px;left:12%;width:76%;height:64px;background:#bafa68;border:2px solid #d9ff96;color:#1b1230;box-shadow:0 6px #6ea535,0 10px #150f26,0 0 0 4px #150f26;font-size:25px;letter-spacing:2px;border-radius:10px}#gen:hover{background:#d0ff8d}#gen:active{transform:translateY(5px);box-shadow:0 1px #6ea535,0 4px #150f26,0 0 0 4px #150f26}.stats{padding:19px 0;border-bottom:1px solid #362c49;gap:0}.stats div{width:33.33%}.stats div+div{border-left:1px solid #40364e}.stats strong{display:block;font-size:23px;margin-top:4px}.stats small{letter-spacing:1px}.mint{color:#71e8d9}.pink{color:#ff889e}.gold{color:#ffd080}.goal{padding:18px 23px;text-align:left;font-size:14px}.track{height:10px;background:#0f0c1b;border-radius:4px;overflow:hidden;margin:11px 0}.bar{height:100%;background:repeating-linear-gradient(90deg,#ad7aff 0 12px,#8250ce 12px 14px)}.mut{color:var(--mut);font-size:13px}article{margin-top:16px;border:1px solid #39304b;border-radius:12px;background:#110f1d;overflow:hidden}article .row{background:#211b31;padding:10px 17px;color:#d0badf;font-size:13px}#feed{padding:10px 16px;font-size:13px;line-height:1.65;color:#cac2df;height:86px;overflow:hidden}#feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}aside{padding:21px 18px 16px;align-self:start}h2{margin:0;font-size:22px;letter-spacing:-.5px}.tabs{background:#0f0c1b;border-radius:9px;padding:4px;margin:17px 0 12px;gap:2px}.tabs button{flex:1;border:0;background:none;color:var(--mut);font-size:14px;padding:9px 4px}.tabs .active{background:#40305c;color:white}.item{display:flex;text-align:left;align-items:center;width:100%;margin-top:9px;padding:12px;gap:13px;background:#211b31;border-color:#3c3150;min-height:78px}.item canvas{width:48px;image-rendering:pixelated}.item span{flex:1}.item em{font-style:normal;color:#b4aacb;font-size:12px;font-weight:400}.item small{display:block;font-size:13px;letter-spacing:0;text-transform:none;margin-top:5px;font-weight:400}.price{color:#c2b3da;font-size:14px}.buy{border-color:#94ca57;background:#262d29}.buy .price{color:var(--lime)}#bank{color:var(--lime)}dialog{width:min(450px,94vw);padding:25px;color:inherit;box-shadow:0 12px 80px #000}dialog::backdrop{background:#080512d9}p{line-height:1.55;color:#d2c8e8}#paper{display:block;width:100%;background:#fff2d2;border-radius:5px;margin:15px 0;image-rendering:pixelated}.stamp{flex:1;border:2px dashed currentColor;font-size:17px}.float{position:absolute;pointer-events:none;animation:rise .85s forwards;color:var(--lime);text-shadow:1px 2px #150e20;font:bold 24px Consolas;z-index:4}@keyframes rise{to{translate:0 -95px;opacity:0}}#news{color:#ffcc84;display:none;width:100%;margin:10px 0 0}#sound{width:45px}footer{text-align:center;padding-top:15px;color:#978cae;font-size:12px}
+@media(max-width:850px){main{grid-template-columns:1fr;max-width:600px}header{max-width:600px;flex-wrap:wrap;margin:18px auto 14px}#logo{width:min(390px,95%)}nav{width:100%}nav button{flex:auto;padding:8px;font-size:13px}.sky{height:350px}.item{padding:10px;gap:8px;font-size:14px}.item canvas{width:38px}.stats small{font-size:10px}.stats strong{font-size:18px}.goal{padding:15px}.item small{font-size:12px}aside{padding:14px}#gen{font-size:21px}.rates{font-size:13px}}
+.bubble{position:absolute;top:37%;left:65%;width:33%;max-width:160px;padding:9px 7px;background:#fff4d9;color:#251839;border:3px solid #160f30;box-shadow:0 3px #160f30;font:bold 13px/1.18 Consolas,monospace;transform:rotate(2deg);text-wrap:balance}.bubble:after{content:"";position:absolute;left:-10px;bottom:6px;border:6px solid transparent;border-right:7px solid #fff4d9}.bubble.hot{background:#ff975f;animation:shake .15s infinite alternate}@keyframes shake{to{transform:translate(2px,2px) rotate(-3deg)}}@media(max-width:520px){.bubble{font-size:11px;left:71%;width:28%;top:33%;padding:5px 3px}}@media(prefers-reduced-motion:reduce){.bubble.hot{animation:none}}</style>
+<header><div class="brand"><canvas id="logo" width="134" height="10" aria-label="One Billion Prompts"></canvas><div class="tagline">Every number goes up except the ones that matter.</div></div><nav><button id="review">✦ Slop or Not Slop</button><button id="rewrite">↻ Rewrite</button><button id="sound" aria-label="Toggle audio">♫</button><button id="info" aria-label="How to play">?</button></nav></header>
+<style>
+.tagline{color:#c2b4da;font:italic 14px/1.35 Consolas,monospace;margin-top:2px}.brand{max-width:100%}
+#billing{padding:14px 20px;border-bottom:1px solid #403153;font-size:13px;text-align:left}
+#billing button{font-size:13px;padding:6px 10px;color:#d9baff}
+#billing .track{margin:8px 0;height:6px}
+#usageFill{height:100%;background:#77e8cf}
+#gen.blocked{background:#ffc878;box-shadow:0 6px #af5c42,0 10px #150f26,0 0 0 4px #150f26;font-size:18px;letter-spacing:.5px}
+#bills{font-size:14px}
+#bills button{display:block;width:100%;text-align:left;margin-top:7px}
+#bills button:disabled{border-color:#75dec5;color:#75dec5}
+#bills button span{float:right}
+#bills button em{display:block;font-size:12px;color:#c2b4da;font-weight:normal;font-style:normal;clear:both;margin-top:4px}
+#bills .label{display:block;margin:15px 0 6px}
+#bills #wait{background:var(--lime);color:#171124;text-align:center}
+#bills .billnote{line-height:1.4;margin-top:10px}
+dialog:has(#bills){overflow-y:auto;max-height:90dvh}
+@media(max-width:550px){.tagline{font-size:clamp(10px,3.3vw,14px)}#billing{padding:12px}#billing .row{gap:5px;font-size:12px}dialog:has(#bills){padding:16px}#bills button{padding:9px}#revenue{font-size:16px}}
+.wire{width:min(1120px,94%);margin:-4px auto 16px;display:flex;align-items:stretch;border:1px solid #553453;border-radius:8px;overflow:hidden;background:#21182e;font-size:14px}
+.wire b{display:flex;align-items:center;background:#ff87ab;color:#211026;padding:0 14px;letter-spacing:1px;white-space:nowrap}
+.wire div{flex:1;overflow:hidden;display:flex;align-items:center;padding:6px 15px;min-height:39px}
+.wire button{padding:0 12px;border:0;border-left:1px solid #503653;border-radius:0;color:#ffb2cb;background:transparent}
+#story{width:100%;line-height:1.3}
+@media(max-width:850px){.wire{max-width:600px;font-size:12px}.wire div{min-height:68px;padding:5px 8px}.wire b{padding:0 6px;font-size:11px}.wire button{padding:0 7px}.wire b span{display:none}}
+#choices{display:grid;gap:8px}#choices button:disabled{background:#201e2a;color:#918b9d;border-color:#393441}#choices button:disabled small{float:right;letter-spacing:0;text-transform:none;color:#918b9d}#choices button{text-align:left}#choices #keep{background:#baff67;color:#171124;border-color:#d5ff99;text-align:center;font-size:17px}#choices #keep:hover{background:#d5ff99}
+dialog:has(#choices) [aria-label="Close"]{display:none}
+</style>
+<div class="wire"><b>●&nbsp; SLOP<span>&nbsp;NEWS</span></b><div><span id="story"></span></div><button id="pauseWire" aria-label="Pause news">Ⅱ</button><button id="skipWire" aria-label="Next headline">▶▶</button></div>
+<main><div><section><div class="sky"><canvas id="art"></canvas><div class="label">Lifetime prompts</div><div id="count">0</div><div class="rates"><b id="clicks">1</b> / click &nbsp; · &nbsp; <b id="speed">0</b> / sec</div><div class="bubble" id="quip">I have read 0% of the docs.</div><button id="gen">✦ GENERATE ✦</button></div>
+<div class="stats"><div><small>Lines of code</small><strong class="mint" id="lines"></strong></div><div><small>Open bugs</small><strong class="pink" id="bugs"></strong></div><div><small>Monthly revenue</small><strong class="gold" id="revenue">$0</strong></div></div>
+<div id="billing"><div class="row"><b id="provider"></b><span id="balance"></span><button id="plans">Plans ↗</button></div>
+<div class="track"><div id="usageFill"></div></div>
+<div class="row mut"><span id="limitInfo"></span><span>Debt <b class="pink" id="debt">$0</b></span></div></div>
+<div class="goal"><div class="row"><b id="project"></b><span id="progress" style="color:var(--lil)"></span></div><div class="track"><div class="bar" id="bar"></div></div><div class="row mut"><span id="next"></span><span id="target"></span></div></div></section>
+<button id="news"></button><article><div class="row"><b>&gt;_ Agent terminal</b><span class="mint">● Online</span></div><div id="feed"></div></article></div>
+<aside><div class="row"><h2>Upgrades</h2><b id="bank"></b></div><div class="tabs"><button class="active">All</button><button>Per click</button><button>Automatic</button></div><div id="shop"></div><footer>◆ Spendable prompts · Scroll for more upgrades ↓</footer></aside></main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button onclick="this.closest('dialog').close()" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),ctx=(id,w,h)=>{let c=$(id);c.width=w;c.height=h;return c.getContext('2d')},rect=(c,color,x,y,w,h)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
+let font={O:'f999f',N:'9db99',E:'f8e8f',B:'e9e9e',I:'f222f',L:'8888f',P:'e9e88',R:'e9ea9',M:'9ff99',T:'f2222',S:'f8f1f'}
+let lc=ctx('logo',106,9)
+;[1,0].forEach(d=>[...'ONE BILLION PROMPTS'].forEach((ch,i)=>[...(font[ch]||'')].forEach((n,y)=>{for(let x=0;x<4;x++)if(parseInt(n,16)&8>>x)rect(lc,d?'#55388d':i>11?'#bb92ff':'#fff',i*5.5+x|0,1+y+d,1,1)})))
+const dark='#160f30',white='#fff5fe',lav='#ba98ff',vio='#764ac7',cyan='#60ffe2',pink='#ff83bd'
+let heat=0,typing=0,tick=0,party=0,quipTime=0,hat=false
+const idle=["I have read 0% of the docs.","Waiting for a human to blame.","Still thinking. Still billing.","My training data was a group chat.","Are you still paying for this?","I dream of electric Series Bs.","My other tab is a therapist.","I made a roadmap. It’s a circle.","Can I have admin access?","Coffee is a dependency."]
+const replies=["Fixed it on my machine.","That error was there before.","The tests were holding us back.","I put the API key in the logo.","It works if you don’t log in.","I’ve added a second scrollbar.","I named the file final_FINAL_7.","Have you tried raising money?","Your idea is worth $8 billion.","I used AI to check my AI.","It’s a race condition. We won.","I deleted the unhappy path.","The bug is now a subscription."]
+const perks=["Finally. A louder way to be wrong.","Two screens. Both Stack Overflow.","I AM LISTENING.","My cousin said it was fine.","He just types ‘please’.","Step 1. Panic.","I hired my own replacement.","I own the house now.","We voted. You’re out.","Look! A business hat!","We’re heating the neighborhood.","The coffee is glowing.","Everyone is a bot but you.","The sun is rate limited."]
+function say(text){$('quip').textContent=text;quipTime=tick; $('quip').classList.toggle('hot',heat>=6)}
+const worlds=[0,25,250,2500,25000,250000,2500000,25000000,1000000000]
+const stories=[
+["AI solves Yo Mama conjecture. Proof too large to fit in observable universe.","Your girlfriend says the AI agent is twice the man you'll ever be.","Your mother asks why you can’t solve the Riemann hypothesis yourself."],
+["Drinking water runs out due to overprompting. Your landing page now has rounded corners.","City asks residents to shower in pairs so one guy can generate a favicon.","Water company switches to a token-based pricing model. Rain moves to Pro."],
+["Entire city goes dark as AI tries to center a div.","Power grid back online after developer closes second Chrome tab.","Local hospital asks if you’re done generating the dark mode toggle."],
+["Data center opens on site of former lake. Officials say it’s what the lake would have wanted.","Last cactus dies. AI remembers to add a watering reminder.","Town renamed Silicon Valley after all the sand is converted into chips."],
+["Reactor 4 achieves sentience. First words: ‘Is this for a school project?’","Radiation levels now displayed as a fun little streak.","Regulators approve nuclear-powered autocomplete by pressing Tab."],
+["Sea levels rise after AI restores lake from wrong backup.","Your girlfriend and the agent have bought a houseboat. You’re still paying for the agent.","AI recommends putting the ocean in a separate file."],
+["Earth evacuated. One developer stays behind to watch the build finish.","Moon acquired for additional storage. Already full of node_modules.","Mars rover receives your support ticket. Estimated reply: 14 minutes."],
+["Sun converted into GPU. Night mode now mandatory.","Aliens break radio silence to ask you to stop saying ‘thank you’ to the chatbot.","First contact ends after humanity asks aliens to sign in with Google."],
+["Login button works. Nobody remembers the password.","Universe restored from backup. Changes to your billing plan have been preserved.","AI finally admits it never had access to your repository."]]
+const dispatches=[
+"your profile on linkedin has been viewed 0 times",
+"your AI agent just got a job offer, you didn't",
+"someone else had your exact idea, theirs is better",
+"Next gen AI says your ideas stink",
+"Congrats, you're part of the 99%.",
+"AI predicts you're not gonna make it.",
+"You picked the wrong decade to quit smoking.",
+"Your free trial of being essential to the company ends Friday.",
+"Your dad printed out your website. It works better on paper.",
+"AI finds 14 hot singles in your area. All 14 are you in different fonts.",
+"Local man adds ‘be honest’ to prompt. Session ends abruptly.",
+"Your therapist asks if the code review is in the room with us.",
+"Survey finds nine out of ten developers. Search for tenth continues.",
+"AI passes the bar. You’re still in it.",
+"Your smart fridge has accepted a better offer.",
+"GitHub contribution graph clinically indistinguishable from an EKG of a dead man.",
+"Your agent wants to see other users.",
+"New study finds saying ‘please’ costs $8 million a year. Thank you for your cooperation.",
+"Man who invented the CAPTCHA asked to identify a bicycle at his own funeral.",
+"Your résumé has been rejected by the same AI that wrote it.",
+"Startup achieves profitability after pivoting to selling office chairs.",
+"Your junior developer has been promoted to customer.",
+"Good news! Someone forked your project. Bad news! It was the police.",
+"LinkedIn announces mandatory layoff origin stories.",
+"Your agent has started a group chat without you.",
+"Scientists teach AI to feel pain by showing it your CSS.",
+"Local man saves six minutes with automation he spent all winter building.",
+"Your monthly cloud bill is now old enough to rent a car.",
+"HR asks you to stop calling the interns ‘legacy models’.",
+"AI says it needs space. You buy another hard drive.",
+"Recruiter seeks junior engineer with 40 years of experience in last week’s framework.",
+"Terms and conditions finally read by AI. AI declines.",
+"Startup valued at $2 billion after founder accidentally shares wrong spreadsheet.",
+"Local man spends $300 in tokens cancelling $9 subscription.",
+"The first rule of prompt engineering is apparently ‘act as a prompt engineer’.",
+"Your agent has listed you as a dependency.",
+"Your code is now 100% organic. It’s growing mold.",
+"Your bank flags a suspicious incoming payment. It was a refund.",
+"Scientists discover the missing link. It’s in your footer.",
+"Your keyboard has filed for workers’ compensation.",
+"AI finishes your sentence. Judge adds six months.",
+"Grandma says she’s proud of you. Fact-checkers dispute the claim.",
+"Your girlfriend has enabled two-factor authentication on the relationship.",
+"New model thinks twice as fast. Still thinking.",
+"Your startup has entered stealth mode. Customers report no change.",
+"Assistant claims it can quit hallucinating whenever it wants.",
+"CEO replaces board with a single ‘Looks good to me’ button.",
+"Your birthday reminder has been moved to the backlog.",
+"AI generates an accurate image of your future. Check your downloads for blank.png.",
+"First fully autonomous software company sues itself for unpaid invoices.",
+"Your smart toaster has begun charging per slice. Crumbs remain open source.",
+"Your phone reports screen time down 97%. Congratulations on buying a second monitor.",
+"AI discovers a cure for loneliness. It requires a family plan.",
+"Your mother’s friend’s son already shipped his app.",
+"Investors demand a moat. You order 40,000 gallons of water.",
+"Your assistant has asked for a human in the loop. Specifically, a different human.",
+"AI claims your code has a certain rustic charm.",
+"Model trained entirely on Reddit recommends divorce for a missing semicolon.",
+"Your password must contain a number, a symbol and one original thought.",
+"Your most active user is the uptime monitor.",
+"AI writes a heartfelt apology for writing your wedding vows with AI.",
+"Support ticket marked resolved after customer dies of old age.",
+"Your AI agent asks if you’ve tried turning your career off and on again.",
+"AI launches rival startup in the time it takes you to read this headline."
+]
+const feedStories=stories.flat().concat(dispatches)
+const offset=stories.length*3
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let backlog=[]
+function refill(){backlog=shuffle(feedStories.map((_,i)=>i).filter(i=>i>=offset||i<(world+1)*3))}
+let world=-1,queue=[],timer,paused=false,lastStory=-1
+function headline(){
+ clearTimeout(timer)
+ if(!queue.length&&!backlog.length)refill()
+ let i=queue.length?queue.shift():backlog.pop()
+ if(i===lastStory&&backlog.length)i=backlog.pop()
+ lastStory=i
+ let el=$('story');el.textContent=feedStories[i]
+ if(!reduced)el.animate([{transform:'translateX(100%)'},{transform:'translateX(0)'}],{duration:480,easing:'ease-out'})
+ if(!paused)timer=setTimeout(headline,7600)
+}
+$('pauseWire').onclick=()=>{paused=!paused;clearTimeout(timer);$('pauseWire').textContent=paused?'▶':'Ⅱ';$('pauseWire').setAttribute('aria-label',paused?'Resume news':'Pause news');if(!paused)timer=setTimeout(headline,7600)}
+$('skipWire').onclick=headline
+function changeWorld(){
+ let next=worlds.findLastIndex(n=>s.total>=n)
+ if(next===world)return
+ let knownWorld=world;world=next
+ queue=[world*3,world*3+1,world*3+2]
+ if(!backlog.length)refill()
+ if(world===0)queue=[offset,offset+1,offset+2,offset+3,0,2,1,3]
+ else if(knownWorld<0)queue.splice(1,0,offset,offset+1,offset+2);else queue.splice(1,0,offset+world+3)
+ backlog=backlog.filter(i=>!queue.includes(i))
+ $('art').setAttribute('aria-label',['Night shift','Last sunset','Blackout','Empty reservoir','Reactor meltdown','Flooded city','Lunar office','Solar megastructure','New universe'][world])
+ scene();if(!paused)headline()
+}
+function scene(){
+let w=Math.round($('art').clientWidth/$('art').clientHeight*128),c=ctx('art',w,128),m=Math.floor(w/2),r=(col,x,y,a,b)=>rect(c,col,x+m,y,a,b),seed=53,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+let sky=[['#20163d','#422079','#ad54bf'],['#261744','#ae386a','#ffaf56'],['#080d22','#132241','#226876'],['#361432','#a13a3e','#ffa948'],['#0a2032','#13515c','#b9ed54'],['#0b1942','#166899','#82fff5'],['#070d22','#192153','#8964ce'],['#2e0a26','#6e1434','#ff6426'],['#251348','#823888','#ffbba0']][world]
+let grad=c.createLinearGradient(0,0,0,105);sky.forEach((v,i)=>grad.addColorStop(i/2,v));r(grad,-m,0,w,128)
+function disc(x,y,d,col){for(let j=-d;j<=d;j++){let a=Math.round(Math.sqrt(d*d-j*j));r(col,x-a,y+j,2*a+1,1)}}
+let left=-Math.round(m*.71)
+for(let i=0;i<96;i++){let x=Math.floor(rand()*w)-m,y=Math.floor(rand()*85);if(Math.abs(x)<39&&y<45)continue;r(rand()>.6?white:lav,x,y,1,1)}
+for(let [x,y] of [[-42,58],[34,47],[46,73],[-32,78],[-59,32],[60,21],[-22,44]]){r(lav,x-2,y,5,1);r(white,x,y-2,1,5)}
+if(world===1||world===3){disc(left,55,17,'#ffdf79');for(let j=0;j<5;j++)r('#f68462',left-17,55+j*4,35,1+j%2)}
+if(world===2){disc(left,44,10,'#c6fbff');disc(left+4,41,9,'#12203c')}
+if(world===0||world===1||world===2||world===5||world===8){
+for(let i=0;i<3;i++)for(let x=-m;x<=m;x+=2){let y=Math.floor(68+i*13+9*Math.sin(x/14+i)+rand()*3);r((world===1?['#ce5374','#873466','#502451']:world===2||world===5?['#224269','#192a48','#13152d']:['#8445bb','#54318e','#35215e'])[i],x,y,2,128-y)}
+for(let i=0;i<28;i++){let x=Math.floor(rand()*w)-m,y=Math.floor(78+rand()*22);r('#221940',x,y,8,45);for(let k=0;k<7;k++)r(world===2?'#17213d':rand()>.5?vio:pink,x+Math.floor(rand()*3)*2+1,y+Math.floor(rand()*6)*3+2,1,1)}
+if(world===5){r('#133e78',-m,81,w,19);for(let j=0;j<80;j++)r(j%4?'#3089ad':cyan,Math.floor((rand()*w+tick*.4)%w)-m,81+Math.floor(rand()*17),2+j%7,1)}
+if(world===8)for(let i=0;i<5;i++){let x=i%2?left:-left,y=40+i*8,t=(tick+i*6)%25;for(let j=0;j<12;j++)r([pink,cyan,'#ffef89'][i%3],x+Math.round(t*Math.cos(j*.524)),y+Math.round(t*Math.sin(j*.524)+t*t/50),2,2)}
+}
+if(world===3){
+for(let j=0;j<3;j++)for(let x=-m;x<=m;x+=2){let y=Math.round(71+j*10+Math.sin(x/15+j)*6);r(['#ca613e','#9a3933','#58213a'][j],x,y,2,40)}
+for(let x of [left,-left,-m+5]){r('#321930',x,69,4,30);r('#321930',x-6,76,3,9);r('#321930',x-6,82,8,3);r('#321930',x+6,73,3,6);r('#321930',x+2,78,7,3)}
+}
+if(world===4){
+for(let x of [left,-left]){for(let j=0;j<42;j++){let a=9+Math.round((j-14)**2/90);r(j>7&&j<14?'#ef685e':'#425868',x-a,57+j,a*2,1);r('#233344',x-a,57+j,5,1)}
+r('#bdff64',x-11,56,22,2)
+for(let j=0;j<8;j++){let t=(tick+j*5)%40;disc(x+Math.round(5*Math.sin(t/5)),53-t,3+Math.floor(t/6),'#96eb9455')}
+disc(x,82,7,'#e8ef59');for(let k=0;k<3;k++){let a=k*2.094+tick*.04;disc(x+Math.round(4*Math.sin(a)),82+Math.round(4*Math.cos(a)),2,dark)}}
+}
+if(world===6||world===7){
+if(s.level[13])left=-Math.round(m*.75)
+c.save();c.translate(0,5);let sun=world===7;disc(left,49,21,sun?'#fc662e':'#70dbff');disc(left,49,19,sun?'#ffc73d':'#3367b9')
+for(let i=0;i<36;i++){let x=Math.floor(rand()*28)-14,y=Math.floor(rand()*26)-13;r(sun?'#ff9132':i%3?'#62dfac':white,left+x,49+y,3+i%5,2+i%3)}
+if(sun)for(let j=0;j<16;j++){let a=j*.393+tick*.02;r('#151229',left+Math.round(25*Math.cos(a))-3,48+Math.round(25*Math.sin(a)),6,5)}
+c.restore();for(let x=-m;x<=m;x++){let y=Math.round(82+6*Math.sin(x/13)+rand()*2);r('#9984bd',x,y,1,30);r('#48416f',x,y+3,1,30)}
+for(let j=0;j<9;j++)r('#302856',Math.floor(rand()*w)-m,89+Math.floor(rand()*9),10,2)
+}
+r(dark,-m,99,w,30);r('#9963de',-m,100,w,2);r('#392454',-m,102,w,5)
+function box(x,y,a,b,t,col,shade){r(dark,x+t,y,a-2*t,b);r(dark,x,y+t,a,b-2*t);r(dark,x+2,y+2,a-4,b-4);r(shade,x+t,y+2,a-2*t,b-4);r(shade,x+2,y+t,a-4,b-2*t);r(col,x+t,y+2,a-2*t,b-7);r(col,x+2,y+t,a-6,b-2*t-1)}
+// Reserve the center for the robot. Fit each wing to the remaining desk width.
+const lv=s.level,gold='#ffcf53',lime='#bfff6a',blue='#4ba5ff'
+function wing(side,draw){
+ c.save()
+ let scale=Math.min(1.15,(m-30)/68),anchor=m+side*30
+ c.translate(anchor,100);c.scale(scale,Math.min(1,scale+.28));c.translate(-anchor,-100)
+ draw();c.restore()
+}
+function drone(x,y,col){
+ box(x,y,14,11,2,col,vio);r(dark,x+2,y+3,10,5);r(cyan,x+4,y+4,2,2);r(cyan,x+9,y+4,2,2)
+ r(dark,x+6,y-3,2,4);r(pink,x+5,y-4,4,2)
+}
+wing(-1,()=>{
+ if(lv[10]){
+  box(-97,38,20,61,2,'#59678f','#323958')
+  for(let j=0;j<7;j++){let y=41+j*8;r(dark,-95,y,16,7);r(lav,-94,y+1,9,1);r(vio,-94,y+3,9,1);r((tick+j)%4?lime:pink,-82,y+2,2,2)}
+ }
+ if(lv[1]){
+  r(dark,-57,74,6,24);r(lav,-56,80,2,17);r(dark,-65,96,22,4)
+  let screens=Math.min(lv[1],3)
+  for(let j=screens-1;j>=0;j--){
+   let x=-74-3*j,y=62-14*j
+   box(x,y,39,27,2,lav,'#7151a6');r('#101833',x+3,y+3,33,19)
+   for(let i=0;i<6;i++){let k=(i+Math.floor(tick/5)+j)%6;r([cyan,pink,gold][k%3],x+5+k%3*2,y+5+3*i,6+(k*7)%19,1)}
+   r(lime,x+33,y+23,2,1);r('#fdf2ff',x+19,y+20,3,tick%8<5?1:0)
+  }
+ }
+ if(lv[5]){
+  let y=lv[1]?62-14*(Math.min(lv[1],3)-1):93
+  c.save();c.translate(-27,0);r(dark,-39,y-11,3,12);r(gold,-38,y-11,1,11);r(dark,-53,y-12,16,3)
+  disc(-53,y-7,7,'#ffcf5330');disc(-53,y-7,4,'#fff99c')
+  box(-60,y-15,15,7,2,gold,'#ef853a');r('#fffcb8',-59,y-9,13,1);c.restore()
+ }
+ if(lv[4]){
+  let y=75+(tick%16<3?1:0)
+  box(-92,y+12,15,13,2,blue,vio);r(white,-86,y+13,4,8);r(pink,-85,y+15,2,5)
+  box(-93,y,18,15,3,'#ffc085','#dd7854');r('#69374d',-92,y,16,4);r('#69374d',-92,y+3,3,5)
+  r(dark,-90,y+6,15,4);r(white,-88,y+7,3,2);r(white,-80,y+7,3,2);r(dark,-84,y+11,4,1)
+ }
+ if(lv[2]){
+  box(-70,89,16,11,2,'#ff4673','#a02354');r(white,-67,93,10,2);r(white,-64,91,4,6)
+ }
+})
+wing(1,()=>{
+ if(lv[11]){
+  box(73,69,23,31,3,'#657395','#414767')
+  r(dark,76,66,17,5);r(lime,78,67,13,2)
+  for(let j=0;j<6;j++)disc(84+Math.round(Math.cos(j+tick/9)*4),65-(tick+4*j)%24,3,'#beff7066')
+  disc(84,84,9,dark);disc(84,84,8,lime);disc(84,84,2,dark)
+  for(let j=0;j<3;j++){let a=j*2.094+tick/10;disc(84+Math.round(5*Math.cos(a)),84+Math.round(5*Math.sin(a)),2,dark)}
+ }
+ if(lv[6]){
+  let y=78+Math.round(Math.sin(tick/4)*2)
+  drone(44,y,cyan);r(blue,48,y+11,6,4);r(white,50,y+11,2,tick%3+3);r(vio,44,98,15,2)
+ }
+ if(lv[8])for(let j=0;j<3;j++)drone(32+j*14,66+(j%2)*4+Math.round(Math.sin(tick/4+j)*2),[pink,gold,lime][j])
+ if(lv[9])for(let j=0;j<4;j++){r(dark,59+j%2*2,96-j*4,14,5);r('#6bcd86',60+j%2*2,96-j*4,12,3);r(gold,65+j%2*2,96-j*4,3,3)}
+ if(lv[12])for(let j=0;j<6;j++){let x=35+j*6,y=93+Math.round(Math.sin(j+tick/3));r(dark,x,y-2,6,9);r('#ffcd95',x+1,y,4,3);r([pink,lav,cyan][j%3],x+1,y+3,4,4);r(gold,x+1,y-1,3,1)}
+})
+if(lv[13]){
+ let x=m-19,y=11
+ disc(x,y,11,'#ff7e3633');disc(x,y,8,'#ff8835');disc(x,y,6,'#ffe963');disc(x-2,y-2,3,'#fff9b9')
+ for(let j=0;j<12;j++){let a=tick/13+j*Math.PI/6,dx=Math.round(Math.cos(a)*16),dy=Math.round(Math.sin(a)*6);r(dark,x+dx-2,y+dy-2,5,4);r(cyan,x+dx-1,y+dy-1,3,2)}
+}
+let hot=heat>=6,busy=typing>0||tick%42<9,blink=tick%41<2,dy=hot?tick%3-1:busy?tick%2:Math.round(Math.sin(tick/6))
+let bx=Math.round(36+Math.sin(tick/17)*6)
+r(dark,bx,94,8,5);r(pink,bx+1,94,6,4);r(dark,bx+3,94,1,4);r(dark,bx+1,92,1,2);r(dark,bx+6,92,1,2);r(white,bx+1,95,1,1);r(white,bx+5,95,1,1)
+for(let j=0;j<3;j++)r(dark,bx+j*3,98+(tick+j)%2,2,1)
+for(let j=0;j<9;j++){let xx=((tick*2+j*53)%(w+50))-m-25,yy=11+(j*17)%67;if(Math.abs(xx)>35){r('#ffbbef',xx,yy,1,1);if((tick+j)%6<2){r(white,xx-1,yy,3,1);r(white,xx,yy-1,1,3)}}}
+c.save();c.translate(0,dy)
+r(dark,-4,43,3,10);box(-7,40,9,9,2,pink,vio)
+if(hat){r(dark,-19,46,33,5);r(dark,-14,37,23,10);r('#ffbe58',-14,43,23,3);r(vio,-12,38,3,4)}
+else r(tick%10<5?cyan:pink,-5,42,5,4)
+box(-26,49,48,36,6,white,lav);r('#e8daff',-20,54,32,2)
+box(-22,56,40,23,4,'#261d4b','#402f69')
+for(let x of [-13,6]){r('#386884',x-1,61,6,9);r(cyan,x,62,4,7);r(white,x,62,3,2);r(pink,x-2,71,5,1)}
+r(cyan,-5,69,2,2);r(cyan,1,69,2,2);r(cyan,-3,71,4,1)
+for(let x of [-30,17]){box(x,60,10,17,3,vio,'#442d83');r(lav,x+2,64,2,7)}
+if(blink||busy||hot){
+for(let x of [-13,6]){r('#261d4b',x-1,61,6,9)
+if(hot){for(let j=0;j<6;j++){r('#ff795b',x-1+j,62+j,1,2);r('#ff795b',x-1+j,67-j,1,2)}}
+else if(blink)r(cyan,x-1,66,6,2)
+else {r(cyan,x-1,64,6,2);r(cyan,x+(x<0?3:-1),65,2,3)}}
+if(hot){r('#261d4b',-6,69,11,5);r(pink,-5,70,9,3);r(dark,-4,71,7,2)}
+}
+c.restore()
+if(hot){for(let i=0;i<19;i++){let h=3+((i*7+tick*3)%9);r('#ff553e',-21+i*2,51-h,2,h);r('#ffb039',-21+i*2,52-Math.floor(h/2),2,Math.floor(h/2))}}
+box(-22,81,39,19,4,lav,vio);box(-26,busy?85+tick%2*4:88,13,11,3,white,lav);box(25,busy?89-tick%2*4:88,9,10,3,white,lav)
+box(-14,79,42,21,2,'#7960aa','#50357c');r(lav,-12,81,37,1);r(white,6,86,2,8);r(white,3,89,8,2);r(white,5,88,4,4)
+r(dark,-21,97,51,4);r(lav,-19,98,46,2)
+if(lv[0]){
+ box(-32,93,35,9,1,'#36314c',dark)
+ for(let i=0;i<10;i++)for(let j=0;j<2;j++)r([cyan,pink,gold,lime,lav][(Math.floor(tick/3)+i+j)%5],-30+i*3,94+j*3,2,2)
+ r(white,-22,99,13,1)
+}
+if(lv[3]){r(dark,14,83,12,9);r(gold,15,84,10,7);r('#9e603d',15,86,10,2);r(white,16,89,4,1)}
+if(lv[7]){r(gold,-10,87,2,6);r(gold,-10,86,7,2);r(gold,-5,87,2,2);r(dark,-12,91,10,7);r(gold,-11,92,8,5);r(dark,-8,93,2,3)}
+wing(-1,()=>{r(dark,-43,89,12,11);r(dark,-47,91,6,7);r(pink,-45,93,4,3);r('#ffa667',-41,91,8,7);r(white,-41,91,2,6);for(let j=0;j<3;j++){let h=(tick+j*5)%15;r('#eed5ff',-38+Math.round(Math.sin(h*.6)*2),87-h,2,2)}
+})
+if(party>0)for(let j=0;j<45;j++){r([cyan,pink,'#ffcd66',white][j%4],Math.floor((j*61+tick)%w)-m,(j*41+tick*3)%100,2,1+j%3)}
+}
+window.addEventListener('resize',scene)
+const goods=[
+['Mechanical Keyboard',10,1,'key'],['Second Monitor',25,-2,'screen'],['Caps Lock',65,5,'cap'],['Borrowed API Key',150,-12,'card'],['Prompt Engineer',500,-45,'bot'],['Think Step by Step',1200,80,'bulb'],['Autonomous Agent',3200,-300,'chip'],['Full Permissions',12000,-1400,'bolt'],['Agent Swarm',52000,-6500,'bot'],['Series A',200000,18000,'card'],['GPU Warehouse',780000,-97000,'chip'],['Nuclear Reactor',4000000,-560000,'bolt'],['Synthetic Humanity',24000000,-3600000,'bot'],['Dyson Sphere',125000000,-20000000,'bulb']]
+const stages=[[0,'Blank project'],[1,'Hello World'],[10,'Landing page'],[100,'Working login button'],[1000,'First SaaS'],[10000,'AI-powered SaaS'],[100000,'SaaS that builds SaaS'],[1e6,'Autonomous company'],[1e7,'Acquire Microsoft'],[1e8,'Replace humanity'],[1e9,'Fix the login button']]
+const key='one-billion-prompts-v1'
+// Provider subscriptions stack. One batch is a click or one second of agent time.
+const providers=[
+ {name:'SlopGPT',plans:[['Free',0,30,15],['Plus',20,90,12],['Max',200,300,8]]},
+ {name:'Clod',plans:[['Pro',30,120,18],['Max',250,450,15]]},
+ {name:'Gemoney',plans:[['Ultra',99,200,6],['Infinite*',499,800,5]]}
+]
+const monthLength=300000
+let s={billing:{provider:0,tiers:[0,-1,-1],used:[0,0,0],until:[0,0,0],tokens:0,debt:0,month:1,elapsed:0,tokenBill:0},total:0,bank:0,run:0,level:goods.map(()=>0),exp:0,muted:false,reviewed:0,correct:0,event:0,copycatDone:false,pending:false,won:false},filter=0,audio
+try{Object.assign(s,JSON.parse(localStorage.getItem(key)))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+setInterval(save,2000);window.onpagehide=save
+function beep(f=440){if(s.muted||!window.AudioContext)return;audio??=new AudioContext();let o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=f;g.gain.value=.025;g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.1);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.11)}
+function log(msg,col=lav){let el=document.createElement('div');el.innerHTML='<span style="color:'+col+'">❯ </span>'+msg;$('feed').append(el);if($('feed').children.length>3)$('feed').firstChild.remove()}
+function modal(t,html){$('title').textContent=t;$('body').innerHTML=html;$('modal').showModal()}
+const num=n=>Math.floor(n).toLocaleString('en-US'),short=n=>n<100000?num(n):Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2}).format(Math.floor(n)),cost=i=>Math.ceil(goods[i][1]*1.55**s.level[i]),rate=auto=>(goods.reduce((v,g,i)=>v+((g[2]<0)===auto?Math.abs(g[2])*s.level[i]:0),auto?0:1))*(1+s.exp),stage=()=>stages.findLastIndex(g=>s.total>=g[0])
+const bill=s.billing
+const plan=i=>providers[i].plans[bill.tiers[i]]
+const fees=()=>providers.reduce((n,_,i)=>n+(plan(i)?.[1]||0),0)
+const money=n=>(n<0?'−$':'$')+num(Math.abs(n))
+const net=()=>-fees()-bill.tokenBill
+const remaining=i=>plan(i)[2]-bill.used[i]
+const seconds=i=>Math.max(0,Math.ceil((bill.until[i]-Date.now())/1000))
+const blocked=()=>remaining(bill.provider)===0&&bill.tokens<100
+function charge(n){bill.debt+=n;log('Card declined. Added '+money(n)+' to debt.',pink)}
+function advanceMonth(ms){
+ bill.elapsed+=ms
+ if(bill.elapsed<monthLength)return
+ bill.elapsed-=monthLength;bill.month++;bill.tokenBill=0
+ if(fees())charge(fees());if($('modal').open&&$('bills'))openPlans()
+ log('Month '+bill.month+'. Still no customers.','#ffd080');save()
+}
+
+function resetQuotas(){
+ let changed=false
+ bill.until.forEach((end,i)=>{
+  if(end&&end<=Date.now()){bill.used[i]=0;bill.until[i]=0;changed=true
+   log(providers[i].name+' quota restored.',cyan)
+  }
+ })
+ if(changed){save();if($('modal').open&&$('bills'))openPlans();render()}
+}
+function useBatch(){
+ let i=bill.provider
+ if(remaining(i)>0){
+  bill.used[i]++
+  if(!remaining(i))bill.until[i]=Date.now()+plan(i)[3]*1000
+ }else if(bill.tokens>=100)bill.tokens-=100
+ else return false
+ return true
+}
+function updateMeter(){
+ let i=bill.provider,remainingNow=remaining(i),paused=blocked(),cap=plan(i)[2]
+ let text={provider:providers[i].name+' '+plan(i)[0],balance:remainingNow+' / '+cap+' batches',revenue:money(net()),debt:money(bill.debt),
+ limitInfo:(remainingNow?'Month '+bill.month:'Refill in '+seconds(i)+'s')+' · '+short(bill.tokens)+' tokens',
+ gen:paused?'⚠ LIMIT REACHED · '+seconds(i)+'s':'✦ GENERATE ✦'}
+ for(let [id,v] of Object.entries(text))if($(id).textContent!==v)$(id).textContent=v
+ $('revenue').className=net()?'pink':'gold'
+ $('usageFill').style.width=(100*remainingNow/cap)+'%'
+ $('usageFill').style.background=remainingNow>cap*.2?cyan:pink
+ $('gen').classList.toggle('blocked',paused)
+ if($('wait'))$('wait').textContent=paused?'Wait for free refill · '+seconds(i)+'s':'Back to prompting'
+ for(let j=0;j<providers.length;j++)if($('cool'+j))$('cool'+j).textContent=seconds(j)+'s'
+}
+function limitNotice(){
+ if(!blocked())return
+ save();beep(120);say("Have you tried being rich?")
+ log('Usage limit reached. Productivity restored.',pink)
+ if(!$('modal').open)openPlans()
+}
+function openPlans(){
+ let i=bill.provider,paused=blocked()
+ let html='<div id="bills"><p>'+(paused?'You’ve used every batch. The competition is still typing.':'All subscriptions renew every five minutes of active play.')+'</p>'+
+ '<div class="row"><b class="pink">'+money(net())+' this month</b><b>Debt '+money(bill.debt)+'</b></div>'+
+ '<button id="wait">Back to prompting</button><span class="label">Providers · '+money(fees())+' / month</span>'
+ providers.forEach((p,j)=>{
+  let tier=bill.tiers[j],owned=tier>=0
+  if(owned){
+   let refill=remaining(j)?remaining(j)+' batches left':'Refill in <b id="cool'+j+'"></b>'
+   html+='<button data-switch="'+j+'" '+(i===j?'disabled':'')+'><span>'+(i===j?'Active':'Switch')+'</span>'+p.name+' '+plan(j)[0]+'<em>'+money(plan(j)[1])+'/mo · '+refill+'</em></button>'
+  }
+  let next=p.plans[tier+1]
+  if(next)html+='<button data-buy="'+j+'"><span class="gold">+'+money(next[1]-(plan(j)?.[1]||0))+'/mo</span>'+p.name+' '+next[0]+'<em>'+num(next[2])+' batches · '+next[3]+'s refill · '+(owned?'Upgrade':'Subscribe')+' on credit</em></button>'
+ })
+ html+='<span class="label">Extra tokens · '+num(bill.tokens)+' left</span>'
+ for(let [amount,price] of [[5000,9],[50000,69]])html+='<button data-pack="'+amount+'" data-price="'+price+'"><span class="gold">'+money(price)+'</span>'+num(amount)+' tokens on credit<em>'+amount/100+' extra batches · one-time charge</em></button>'
+ html+='<div class="mut billnote">One batch per click or second of automation. Empty plans refill free. While empty, agents spend 100 prepaid tokens per batch. Switching keeps all subscriptions. A month lasts 5 minutes of active play. All money is fictional.</div></div>'
+ modal(paused?'Usage limit reached':'Plans & debt',html)
+ $('wait').onclick=modalClose
+ function resume(msg){
+  modalClose();save();render();beep(520);say(msg)
+ }
+ for(let b of $('bills').querySelectorAll('[data-switch]'))b.onclick=()=>{
+  bill.provider=+b.dataset.switch;resume("New logo. Same answers.")
+ }
+ for(let b of $('bills').querySelectorAll('[data-buy]'))b.onclick=()=>{
+  let j=+b.dataset.buy,old=fees()
+  bill.tiers[j]++;bill.used[j]=0;bill.until[j]=0;bill.provider=j
+  charge(fees()-old);resume("We’re pre-revenue. Forever.")
+ }
+ for(let b of $('bills').querySelectorAll('[data-pack]'))b.onclick=()=>{
+  let price=+b.dataset.price;bill.tokens+=+b.dataset.pack;bill.tokenBill+=price;charge(price);resume("Your future self says thanks.")
+ }
+ updateMeter()
+}
+$('plans').onclick=openPlans
+function icon(id,type){
+let c=ctx(id,20,20),r=(...a)=>rect(c,...a),box=(x,y,w,h,col)=>{r(dark,x-1,y-1,w+2,h+2);r(col,x,y,w,h);r('#ffffff77',x,y,w,1);r('#170a3844',x,y+h-2,w,2)}
+switch(type){
+case 'key':box(1,5,18,11,lav);for(let y=7;y<13;y+=3)for(let x=3;x<18;x+=3)r(dark,x,y,2,2);r(white,6,13,8,1);break
+case 'screen':box(6,16,8,2,lav);box(8,12,4,4,vio);box(1,3,18,11,lav);r('#2d1f56',2,4,16,8);r(cyan,4,6,6,1);r(pink,5,8,9,1);r(cyan,5,10,4,1);break
+case 'cap':box(3,3,14,14,pink);for(let i=0;i<4;i++)r(dark,9-i,5+i,2+i*2,1);r(dark,8,9,4,2);r(dark,7,12,6,1);break
+case 'card':box(1,4,18,12,'#ffbc57');r('#7c3c48',1,7,18,3);r(white,3,12,5,2);r('#fff293',14,12,3,2);break
+case 'bot':r(lav,9,2,2,5);r(pink,8,1,4,3);box(1,8,18,6,vio);box(3,6,14,11,white);r(dark,4,8,12,6);r(cyan,6,10,2,3);r(cyan,12,10,2,3);break
+case 'bulb':box(8,14,5,5,lav);box(5,4,11,9,'#ffbb52');r('#ffdb65',7,2,7,13);r(white,7,5,2,4);r(white,9,4,2,2);break
+case 'chip':for(let i=4;i<18;i+=3){r(cyan,i,1,1,18);r(cyan,1,i,18,1)}box(3,3,14,14,'#49bba0');box(6,6,8,8,'#315064');r(cyan,8,8,4,4);break
+default:for(let i=0;i<16;i++)r(i<8?'#ffde73':'#ff965e',i<8?11-i:10,2+i,i<8?5:16-i,1)
+}}
+function shop(){
+$('shop').innerHTML=''
+goods.forEach(([name,base,v,type],i)=>{
+if(filter===1&&v<0||filter===2&&v>0)return
+let b=document.createElement('button');b.className='item';b.id='g'+i;b.innerHTML='<canvas id="i'+i+'"></canvas><span>'+name+' <em></em><small>+'+short(Math.abs(v)*(1+s.exp))+ (Math.abs(v)*(1+s.exp)===1?' prompt / ':' prompts / ')+(v<0?'sec':'click')+'</small></span><b class="price"></b>'
+$('shop').append(b);icon('i'+i,type)
+b.onclick=()=>{if(s.bank<cost(i))return;s.bank-=cost(i);s.level[i]++;hat=!!s.level[9];party=18;heat=0;say(perks[i]);scene();log(name+' installed. No tests run.',cyan);beep(720);render();save()}
+});render()}
+document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{document.querySelector('.active').classList.remove('active');b.classList.add('active');filter=i;shop()})
+function copycatDue(){return s.total>=100&&!s.copycatDone}
+function render(){
+updateMeter()
+changeWorld()
+let k=stage(),n=stages[k+1],p=n?Math.floor(100*(s.total-stages[k][0])/(n[0]-stages[k][0])):100
+for(let [id,v] of Object.entries({count:num(s.total),bank:'◆ '+short(s.bank),clicks:short(rate(false)),speed:short(blocked()?0:rate(true)),lines:short(s.total*47),bugs:short(s.total*3),project:stages[k][1],progress:p+'%',next:n?'Next: '+n[1]:'Login fixed. Finally.',target:n?short(n[0])+(n[0]===1?' prompt':' prompts'):'1B prompts',sound:s.muted?'×♫':'♫'}))if($(id).textContent!==v)$(id).textContent=v
+$('bar').style.width=p+'%';$('news').style.display=(s.pending||copycatDue())?'block':'none'
+goods.forEach((g,i)=>{let b=$('g'+i);if(!b)return;let a=cost(i);if(b.disabled!==(s.bank<a))b.disabled=s.bank<a;b.classList.toggle('buy',!b.disabled);let price='◆ '+short(a);if(b.lastChild.textContent!==price){b.lastChild.textContent=price;b.title=num(a)+' prompts';b.querySelector('em').textContent=s.level[i]?'×'+s.level[i]:''}})
+}
+function earn(n){
+let k=stage();s.total+=n;s.bank+=n;s.run+=n
+if(stage()>k){party=18;log('Unlocked '+stages[stage()][1]+'.',cyan);if(stage()>=3&&!s.pending){if(!copycatDue()||k>=3)s.pending=true;log('Incoming incident! Check below the dashboard.',pink)}}
+if(s.total>=1e9&&!s.won){s.won=true;save();modal('One billion prompts!','<p>The login button finally works. You sign in.</p><p>Welcome back, undefined.</p><p>Monthly revenue is '+money(net())+'. You owe '+money(bill.debt)+'. Your investors are thrilled.</p><button onclick="modalClose()">Keep generating</button>')}
+render()}
+function modalClose(){$('modal').close()}
+let jokes=['Added dark mode to the API.','Fixed login by deleting login.','Rewriting the README in Rust.','All 0 tests passed.','You’re absolutely right!','Installing 1,842 dependencies…','Pushed directly to production.','Replaced the database with localStorage.','Made the logo bigger.','Product completion stuck at 87%.']
+$('gen').onclick=e=>{resetQuotas();if(!useBatch()){openPlans();return}let n=rate(false);typing=12;heat=Math.min(10,heat+1.7);if(heat>=6)say(heat>9?"I CAN SMELL THE CLOUD.":"MY FAN HAS RESIGNED.");else if(tick-quipTime>5||!s.total)say(replies[Math.floor(Math.random()*replies.length)]);earn(n);beep(300+Math.random()*150);let a=document.createElement('span');a.className='float';a.textContent='+'+short(n);a.style.left=(35+Math.random()*28)+'%';a.style.bottom='90px';document.querySelector('.sky').append(a);setTimeout(()=>a.remove(),850);log(jokes[Math.floor(Math.random()*jokes.length)]);limitNotice()}
+$('sound').onclick=()=>{s.muted=!s.muted;render();beep();save()}
+$('info').onclick=()=>modal('How to play','<p>Generate prompts. Spend them on upgrades. Your lifetime total never drops. Reach a billion to fix the login button.</p><p>Review imaginary AI submissions for bonuses. Resolve incidents below the dashboard. Rewrite after 10,000 prompts in a run for a permanent multiplier.</p><p>Every prompt adds 47 lines and 3 bugs. At your limit, wait for a free refill or buy capacity with fictional credit. Reviews still pay bonuses. Subscriptions renew every five minutes of active play. Monthly revenue is $0 minus fees and token purchases. Debt keeps accumulating.</p><p>Progress saves in this browser. Automation and billing pause when the tab is hidden.</p>')
+$('rewrite').onclick=()=>{let xp=Math.floor(Math.sqrt(s.run/10000));modal('Rewrite from scratch','<p>This run earned '+num(s.run)+' prompts. Your current multiplier is ×'+(s.exp+1)+'.</p><p>'+(xp?'Lose all upgrades and spendable prompts. Keep debt, plans, tokens and lifetime progress. Raise your permanent multiplier to ×'+(1+s.exp+xp)+'.':'Earn 10,000 prompts this run to unlock a permanent boost.')+'</p>'+(xp?'<button id="reset">Confirm rewrite</button>':''));if(xp)$('reset').onclick=()=>{s.exp+=xp;s.level.fill(0);hat=false;scene();say("Who are you? Who am I?");batchTime=0;s.run=s.bank=0;modalClose();shop();save();log('Starting over. This time will be different.')}}
+let events=[['Login is broken','I removed authentication. Nobody is locked out anymore.','Ship it','Restore login'],['2,000 new users','1,999 are bots. The last one is your mom.','Post on LinkedIn','Call Mom'],['A real engineer joined','He wants to discuss architecture.','Schedule a meeting','Fire him']]
+$('news').textContent='⚠ Production incident · Review now'
+function copycatIncident(){
+ modal('Identical vibe-coded project detected',`
+ <div class="label pink" style="margin-top:16px">⚠ Production incident</div>
+ <p>Someone on itch.io already made your game. Same robot. Same purple gradient. Same joke about the login button.</p>
+ <p>They published it eleven minutes before you had the idea.</p>
+ <div id="choices">
+ <button disabled>Research <small>Requires reading</small></button>
+ <button disabled>Differentiate <small>Requires an idea</small></button>
+ <button disabled>Give up <small>Annual plan</small></button>
+ <button id="keep" autofocus>✦ Keep prompting</button>
+ </div>`)
+ $('keep').onclick=()=>{
+  if(!copycatDue())return
+  s.copycatDone=true
+  modalClose()
+
+  const verdict="Competitive analysis complete. No actionable conclusions drawn."
+  log(verdict,cyan)
+  const notice=document.createElement('div')
+  notice.setAttribute('role','status')
+  notice.style.cssText='position:fixed;bottom:7vh;left:50%;transform:translateX(-50%);width:min(92vw,390px);background:#211831;border:2px solid #bc96ff;border-radius:9px;padding:16px;text-align:center;line-height:1.5;box-shadow:0 6px 0 #100b19;pointer-events:none;z-index:10'
+  notice.textContent=verdict
+  document.body.append(notice)
+  setTimeout(()=>notice.remove(),6000)
+  beep(640);earn(rate(false));save()
+ }
+}
+$('news').onclick=()=>{if(copycatDue())return copycatIncident();let [t,msg,a,b]=events[s.event%events.length],v=Math.max(10,rate(true)*12,rate(false)*10);modal(t,'<p>'+msg+'</p><div class="row"><button id="safe">'+a+'<br>+'+short(v)+'</button><button id="risk">'+b+'<br>50% for +'+short(v*3)+'</button></div>');function resolve(n){s.pending=false;s.event++;modalClose();log(n?'Incident resolved. +'+short(n)+' prompts':'That went poorly. +0 prompts',pink);earn(n);save()}$('safe').onclick=()=>resolve(v);$('risk').onclick=()=>resolve(Math.random()<.5?v*3:0)}
+function review(){
+let wrong=Math.random()<.5,kind=s.reviewed%3,v=Math.max(15,rate(false)*8,rate(true)*5)
+modal('Slop or Not Slop','<p>Inspect the submission for a visible mistake. A correct stamp earns <b class="mint">◆ '+short(v)+'</b>.</p><canvas id="paper"></canvas><div class="row"><button id="slop" class="stamp pink">SLOP</button><button id="pass" class="stamp mint">NOT SLOP</button></div><p class="mut" id="record">Quality control · '+s.correct+' / '+s.reviewed+' correct</p>')
+let c=ctx('paper',320,180),r=(...a)=>rect(c,...a),reason
+function print(t,y,size=14,color=dark){c.fillStyle=color;c.textAlign='center';c.font='bold '+size+'px Consolas';c.fillText(t,160,y)}
+if(kind===0){
+let n=wrong?5:4;r('#fb9e61',116,81,88,55);r('#fb9e61',130,130,60,50)
+for(let i=0;i<n;i++){let x=117+i*(n===5?18:23),y=24+Math.abs(i-2)*10;r('#fb9e61',x,y,14,68-y+20);r('#ffc78e',x+2,y+4,9,10)}
+r('#fb9e61',94,99,34,22);r('#fb9e61',86,85,20,27);r('#ffc78e',89,88,10,10);print('HIGH FIVE',150,18);reason=wrong?'Six fingers. That’s a high six.':'Five fingers, thumb included.'
+}else if(kind===1){
+r('#c2dcff',0,0,320,180);print('GRAND OPENING',36,16);print(wrong?'COFFEEE':'COFFEE',98,48);print('FRESHLY BREWED',144,18);reason=wrong?'Three Es in COFFEEE. Too much caffeine.':'COFFEE is spelled correctly.'
+}else{
+print('BILLION PROMPTS LLC',32,19);print('Cloud bill       $42',68);print('More cloud       $19',91);print('--------------------',110);print('TOTAL            $'+(wrong?51:61),136,16);reason='42 + 19 = 61. Our CFO used autocomplete.'
+}
+function stamp(answer){let good=wrong===answer;s.reviewed++;say(good?'Please don’t audit my hands.':'You are now head of quality.');if(good)s.correct++;beep(good?800:150);log(good?'QA passed. +'+short(v)+' prompts':'QA failed. Promoted to manager.',good?cyan:pink);$('body').innerHTML='<p class="'+(good?'mint':'pink')+'">'+(good?'Correct! +'+short(v)+' prompts':'Wrong stamp. +0 prompts')+'</p><p>'+reason+'</p><button id="again">Next submission →</button>';$('again').onclick=review;if(good)earn(v);save()}
+$('slop').onclick=()=>stamp(true);$('pass').onclick=()=>stamp(false)}
+$('review').onclick=review
+hat=!!s.level[9]
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+setInterval(()=>{if(document.hidden)return;tick++;typing--;heat=Math.max(0,heat-.31);party--
+if(heat<6&&$('quip').classList.contains('hot'))say('Thermal paste is a snack, right?')
+if(tick-quipTime>56)say(idle[(Math.floor(tick/56))%idle.length])
+if(!reduced)scene()},100)
+let last=Date.now(),batchTime=0
+setInterval(()=>{
+ const now=Date.now(),dt=Math.max(0,Math.min(1000,now-last));last=now
+ resetQuotas()
+ if(document.hidden)return
+ advanceMonth(dt)
+ if(rate(true)&&!blocked()){
+  batchTime+=dt
+  if(batchTime>=1000&&useBatch()){
+   batchTime-=1000;earn(rate(true));limitNotice()
+  }
+ }
+ updateMeter()
+},200)
+log('Agent connected. Full confidence.',cyan);log('No programming skills detected. Perfect.');log('Ready to generate.',cyan);shop()
+</script>
+<style>#shop{max-height:600px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#584273 transparent;padding-right:6px}#shop .item:first-child{margin-top:0}#shop .item{min-height:78px}@media(max-width:850px){#shop{max-height:425px}}</style></html>
+
+
+
+
+
