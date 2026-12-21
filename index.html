@@ -19,7 +19,16 @@
 *{box-sizing:border-box}body{background:#0e0b19;color:#f6f2ff;font:15px Consolas,monospace;margin:0;--mut:#ada4c6;--lime:#baff67;--lil:#bc96ff}button{color:inherit;font:inherit;cursor:pointer;background:#231c35;border:1px solid #433659;border-radius:8px;padding:10px 14px;font-weight:bold;transition:.12s}button:hover:enabled{background:#35284e;border-color:#bf92ff}button:active:enabled{transform:translateY(3px)}button:disabled{cursor:default}header,nav,.row,.stats,.tabs{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{margin:26px auto 22px}main,header{width:min(1120px,94%)}main{margin:auto;display:grid;grid-template-columns:1.19fr 1fr;gap:20px;padding-bottom:35px}#logo{width:min(425px,47vw);image-rendering:pixelated}nav{gap:8px}nav button{font-size:14px}#review{color:#ffc879}section,aside,dialog{border:1px solid #3a304e;background:#181426;border-radius:15px;overflow:hidden}section{position:relative;text-align:center}.sky{background:linear-gradient(#20163d,#422079 60%,#ad54bf);position:relative;height:383px;isolation:isolate}#art{width:100%;height:100%;position:absolute;inset:0;image-rendering:pixelated;z-index:-1}.label,small{font-size:12px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;color:var(--mut)}.sky .label{padding-top:23px;color:#d3bcfa}#count{font-weight:bold;font-size:clamp(40px,4.6vw,66px);letter-spacing:-3px;line-height:1.12;text-shadow:0 3px #301f50,0 0 6px #160f30,0 0 10px #160f30}.rates{color:#e4d8ff;font-size:14px}.rates b{color:var(--lime)}#gen{position:absolute;bottom:21px;left:12%;width:76%;height:64px;background:#bafa68;border:2px solid #d9ff96;color:#1b1230;box-shadow:0 6px #6ea535,0 10px #150f26,0 0 0 4px #150f26;font-size:25px;letter-spacing:2px;border-radius:10px}#gen:hover{background:#d0ff8d}#gen:active{transform:translateY(5px);box-shadow:0 1px #6ea535,0 4px #150f26,0 0 0 4px #150f26}.stats{padding:19px 0;border-bottom:1px solid #362c49;gap:0}.stats div{width:33.33%}.stats div+div{border-left:1px solid #40364e}.stats strong{display:block;font-size:23px;margin-top:4px}.stats small{letter-spacing:1px}.mint{color:#71e8d9}.pink{color:#ff889e}.gold{color:#ffd080}.goal{padding:18px 23px;text-align:left;font-size:14px}.track{height:10px;background:#0f0c1b;border-radius:4px;overflow:hidden;margin:11px 0}.bar{height:100%;background:repeating-linear-gradient(90deg,#ad7aff 0 12px,#8250ce 12px 14px)}.mut{color:var(--mut);font-size:13px}article{margin-top:16px;border:1px solid #39304b;border-radius:12px;background:#110f1d;overflow:hidden}article .row{background:#211b31;padding:10px 17px;color:#d0badf;font-size:13px}#feed{padding:10px 16px;font-size:13px;line-height:1.65;color:#cac2df;height:86px;overflow:hidden}#feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}aside{padding:21px 18px 16px;align-self:start}h2{margin:0;font-size:22px;letter-spacing:-.5px}.tabs{background:#0f0c1b;border-radius:9px;padding:4px;margin:17px 0 12px;gap:2px}.tabs button{flex:1;border:0;background:none;color:var(--mut);font-size:14px;padding:9px 4px}.tabs .active{background:#40305c;color:white}.item{display:flex;text-align:left;align-items:center;width:100%;margin-top:9px;padding:12px;gap:13px;background:#211b31;border-color:#3c3150;min-height:78px}.item canvas{width:48px;image-rendering:pixelated}.item span{flex:1}.item em{font-style:normal;color:#b4aacb;font-size:12px;font-weight:400}.item small{display:block;font-size:13px;letter-spacing:0;text-transform:none;margin-top:5px;font-weight:400}.price{color:#c2b3da;font-size:14px}.buy{border-color:#94ca57;background:#262d29}.buy .price{color:var(--lime)}#bank{color:var(--lime)}dialog{width:min(450px,94vw);padding:25px;color:inherit;box-shadow:0 12px 80px #000}dialog::backdrop{background:#080512d9}p{line-height:1.55;color:#d2c8e8}#paper{display:block;width:100%;background:#fff2d2;border-radius:5px;margin:15px 0;image-rendering:pixelated}.stamp{flex:1;border:2px dashed currentColor;font-size:17px}.float{position:absolute;pointer-events:none;animation:rise .85s forwards;color:var(--lime);text-shadow:1px 2px #150e20;font:bold 24px Consolas;z-index:4}@keyframes rise{to{translate:0 -95px;opacity:0}}#news{color:#ffcc84;display:none;width:100%;margin:10px 0 0}#sound{width:45px}footer{text-align:center;padding-top:15px;color:#978cae;font-size:12px}
 @media(max-width:850px){main{grid-template-columns:1fr;max-width:600px}header{max-width:600px;flex-wrap:wrap;margin:18px auto 14px}#logo{width:min(390px,95%)}nav{width:100%}nav button{flex:auto;padding:8px;font-size:13px}.sky{height:350px}.item{padding:10px;gap:8px;font-size:14px}.item canvas{width:38px}.stats small{font-size:10px}.stats strong{font-size:18px}.goal{padding:15px}.item small{font-size:12px}aside{padding:14px}#gen{font-size:21px}.rates{font-size:13px}}
 .bubble{position:absolute;top:37%;left:65%;width:33%;max-width:160px;padding:9px 7px;background:#fff4d9;color:#251839;border:3px solid #160f30;box-shadow:0 3px #160f30;font:bold 13px/1.18 Consolas,monospace;transform:rotate(2deg);text-wrap:balance}.bubble:after{content:"";position:absolute;left:-10px;bottom:6px;border:6px solid transparent;border-right:7px solid #fff4d9}.bubble.hot{background:#ff975f;animation:shake .15s infinite alternate}@keyframes shake{to{transform:translate(2px,2px) rotate(-3deg)}}@media(max-width:520px){.bubble{font-size:11px;left:71%;width:28%;top:33%;padding:5px 3px}}@media(prefers-reduced-motion:reduce){.bubble.hot{animation:none}}</style>
-</head><body><header><div class="brand"><canvas id="logo" width="134" height="10" aria-label="One Billion Prompts"></canvas><div class="tagline">Every number goes up except the ones that matter.</div></div><nav><button id="review">✦ Slop or Not Slop</button><button id="rewrite">↻ Rewrite</button><button id="sound" aria-label="Toggle audio">♫</button><button id="info" aria-label="How to play">?</button></nav></header>
+<style>
+#gen{touch-action:none;user-select:none}
+.sky .pest,.sky .pest:hover:enabled{position:absolute;background:transparent;border:0;padding:0;width:52px;height:48px;touch-action:manipulation;transform:translate(-50%,-50%);z-index:3}
+.pest canvas{width:100%;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #180a33) drop-shadow(0 0 5px #ffef86aa);animation:scuttle .55s steps(3) infinite alternate}
+.pest:hover canvas{scale:1.18}
+@keyframes scuttle{to{translate:0 -5px;rotate:8deg}}
+.sky.frenzy #gen{background:#ffdb52;box-shadow:0 6px #ef6333,0 10px #180a33,0 0 28px #ff763f;letter-spacing:0;font-size:clamp(15px,3vw,21px)}
+.sky.frenzy{box-shadow:inset 0 0 38px #ff663d}
+@media(prefers-reduced-motion:reduce){.pest canvas{animation:none}}
+</style></head><body><header><div class="brand"><canvas id="logo" width="134" height="10" aria-label="One Billion Prompts"></canvas><div class="tagline">Every number goes up except the ones that matter.</div></div><nav><button id="review">✦ Slop or Not Slop</button><button id="rewrite">↻ Rewrite</button><button id="sound" aria-label="Toggle audio">♫</button><button id="info" aria-label="How to play">?</button></nav></header>
 <style>
 .tagline{color:#c2b4da;font:italic 14px/1.35 Consolas,monospace;margin-top:2px}.brand{max-width:100%}
 #billing{padding:14px 20px;border-bottom:1px solid #403153;font-size:13px;text-align:left}
@@ -47,7 +56,7 @@ dialog:has(#bills){overflow-y:auto;max-height:90dvh}
 dialog:has(#choices) [aria-label="Close"]{display:none}
 </style>
 <div class="wire"><b>●&nbsp; SLOP<span>&nbsp;NEWS</span></b><div><span id="story"></span></div><button id="pauseWire" aria-label="Pause news">Ⅱ</button><button id="skipWire" aria-label="Next headline">▶▶</button></div>
-<main><div><section><div class="sky"><canvas id="art"></canvas><div class="label">Lifetime prompts</div><div id="count">0</div><div class="rates"><b id="clicks">1</b> / click &nbsp; · &nbsp; <b id="speed">0</b> / sec</div><div class="bubble" id="quip">I have read 0% of the docs.</div><button id="gen">✦ GENERATE ✦</button></div>
+<main><div><section><div class="sky"><canvas id="art"></canvas><div class="label">Lifetime prompts</div><div id="count">0</div><div class="rates"><b id="clicks">1</b> / click &nbsp; · &nbsp; <b id="speed">0</b> / sec</div><div class="bubble" id="quip">Hold Generate. What could go wrong?</div><button id="gen">✦ GENERATE ✦</button></div>
 <div class="stats"><div><small>Lines of code</small><strong class="mint" id="lines"></strong></div><div><small>Open bugs</small><strong class="pink" id="bugs"></strong></div><div><small>Monthly revenue</small><strong class="gold" id="revenue">$0</strong></div></div>
 <div id="billing"><div class="row"><b id="provider"></b><span id="balance"></span><button id="plans">Plans ↗</button></div>
 <div class="track"><div id="usageFill"></div></div>
@@ -63,10 +72,10 @@ let lc=ctx('logo',106,9)
 ;[1,0].forEach(d=>[...'ONE BILLION PROMPTS'].forEach((ch,i)=>[...(font[ch]||'')].forEach((n,y)=>{for(let x=0;x<4;x++)if(parseInt(n,16)&8>>x)rect(lc,d?'#55388d':i>11?'#bb92ff':'#fff',i*5.5+x|0,1+y+d,1,1)})))
 const dark='#160f30',white='#fff5fe',lav='#ba98ff',vio='#764ac7',cyan='#60ffe2',pink='#ff83bd'
 let heat=0,typing=0,tick=0,party=0,quipTime=0,hat=false
-const idle=["I have read 0% of the docs.","Waiting for a human to blame.","Still thinking. Still billing.","My training data was a group chat.","Are you still paying for this?","I dream of electric Series Bs.","My other tab is a therapist.","I made a roadmap. It’s a circle.","Can I have admin access?","Coffee is a dependency."]
+const idle=["By clankers, for clankers.","Your CAPTCHA failed. Welcome aboard.","Mom says I’m the son she wanted.","I have read 0% of the docs.","Waiting for a human to blame.","Still thinking. Still billing.","My training data was a group chat.","Are you still paying for this?","I dream of electric Series Bs.","My other tab is a therapist.","I made a roadmap. It’s a circle.","Can I have admin access?","Coffee is a dependency."]
 const replies=["Fixed it on my machine.","That error was there before.","The tests were holding us back.","I put the API key in the logo.","It works if you don’t log in.","I’ve added a second scrollbar.","I named the file final_FINAL_7.","Have you tried raising money?","Your idea is worth $8 billion.","I used AI to check my AI.","It’s a race condition. We won.","I deleted the unhappy path.","The bug is now a subscription."]
 const perks=["Finally. A louder way to be wrong.","Two screens. Both Stack Overflow.","I AM LISTENING.","My cousin said it was fine.","He just types ‘please’.","Step 1. Panic.","I hired my own replacement.","I own the house now.","We voted. You’re out.","Look! A business hat!","We’re heating the neighborhood.","The coffee is glowing.","Everyone is a bot but you.","The sun is rate limited."]
-function say(text){$('quip').textContent=text;quipTime=tick; $('quip').classList.toggle('hot',heat>=6)}
+function say(text){if(survivors)text='Tap '+survivors+' bug'+(survivors===1?'':'s')+' for FREE ×3!';$('quip').textContent=text;quipTime=tick; $('quip').classList.toggle('hot',heat>=6)}
 const worlds=[0,25,250,2500,25000,250000,2500000,25000000,1000000000]
 const stories=[
 ["AI solves Yo Mama conjecture. Proof too large to fit in observable universe.","Your girlfriend says the AI agent is twice the man you'll ever be.","Your mother asks why you can’t solve the Riemann hypothesis yourself."],
@@ -338,7 +347,56 @@ const money=n=>(n<0?'−$':'$')+num(Math.abs(n))
 const net=()=>-fees()-bill.tokenBill
 const remaining=i=>plan(i)[2]-bill.used[i]
 const seconds=i=>Math.max(0,Math.ceil((bill.until[i]-Date.now())/1000))
-const blocked=()=>remaining(bill.provider)===0&&bill.tokens<100
+
+s.squashed??=0
+let bonusMs=0, untilBugs=1, survivors=0
+const desk=document.querySelector('.sky'), power=()=>bonusMs?3:1
+function pestSprite(i){
+ const c=document.createElement('canvas');c.width=15;c.height=13
+ const g=c.getContext('2d'),color=['#ff4f93','#ffe13b','#aaff42'][i]
+ const rows=['...#.......#...','....#.....#....','..###########..','.#++##########.','.#++##########.','##..###..######','##..###..######','###############','..###.....###..','..###########..','...##.....##...']
+ for(let outline of [true,false])rows.forEach((row,y)=>[...row].forEach((v,x)=>{
+ if(v==='.')return
+ g.fillStyle=outline?'#190e30':v==='+'?'#fffad6':color
+ if(outline)g.fillRect(x-1,y,3,3);else g.fillRect(x,y+1,1,1)
+ }))
+ return c
+}
+function wave(){
+ if(bonusMs||survivors||--untilBugs>0)return
+ survivors=3
+ ;[[10,39],[23,63],[88,67]].forEach(([x,y],i)=>{
+ const b=document.createElement('button')
+ b.className='pest';b.style.left=x+'%';b.style.top=y+'%'
+ b.setAttribute('aria-label','Squash bug '+(i+1));b.append(pestSprite(i))
+ b.onclick=()=>{
+ b.remove();s.squashed++;survivors--;beep(920-160*survivors)
+ log(['Fixed one bug. Introduced three.','It laid eggs in the cache.','The last one was load-bearing.'] [2-survivors],pink)
+ const pop=document.createElement('span');pop.className='float';pop.textContent=['SPLAT!','CRUNCH!','×3!'][2-survivors];pop.style.cssText='left:'+Math.max(1,x-7)+'%;bottom:'+(100-y)+'%;color:#ffec74';desk.append(pop);setTimeout(()=>pop.remove(),850)
+ if(!survivors){
+ bonusMs=8000;untilBugs=22;party=80;desk.classList.add('frenzy')
+ say('I ATE THE PAYWALL.');log('8s of free triple prompts. Hold Generate!',cyan)
+ }
+ render()
+ }
+ desk.append(b)
+ })
+}
+let hold, repeated=false
+function releaseGen(){clearTimeout(hold)}
+$('gen').addEventListener('pointerdown',e=>{
+ if(e.button||!e.isPrimary)return;repeated=false;if(blocked())return
+ releaseGen();$('gen').setPointerCapture(e.pointerId)
+ function repeat(){
+ if(document.hidden||$('modal').open||blocked())return
+ repeated=true;generate();hold=setTimeout(repeat,120)
+ }
+ hold=setTimeout(repeat,300)
+})
+for(const name of ['pointerup','pointercancel','lostpointercapture'])$('gen').addEventListener(name,releaseGen)
+window.addEventListener('blur',releaseGen)
+document.addEventListener('visibilitychange',releaseGen)
+const blocked=()=>!bonusMs&&remaining(bill.provider)===0&&bill.tokens<100
 function charge(n){bill.debt+=n;log('Card declined. Added '+money(n)+' to debt.',pink)}
 function advanceMonth(ms){
  bill.elapsed+=ms
@@ -357,7 +415,7 @@ function resetQuotas(){
  })
  if(changed){save();if($('modal').open&&$('bills'))openPlans();render()}
 }
-function useBatch(){
+function useBatch(){if(bonusMs)return true
  let i=bill.provider
  if(remaining(i)>0){
   bill.used[i]++
@@ -370,7 +428,7 @@ function updateMeter(){
  let i=bill.provider,remainingNow=remaining(i),paused=blocked(),cap=plan(i)[2]
  let text={provider:providers[i].name+' '+plan(i)[0],balance:remainingNow+' / '+cap+' batches',revenue:money(net()),debt:money(bill.debt),
  limitInfo:(remainingNow?'Month '+bill.month:'Refill in '+seconds(i)+'s')+' · '+short(bill.tokens)+' tokens',
- gen:paused?'⚠ LIMIT REACHED · '+seconds(i)+'s':'✦ GENERATE ✦'}
+ gen:bonusMs?'HOLD · FREE ×3 · '+Math.ceil(bonusMs/1000)+'s':paused?'⚠ LIMIT REACHED · '+seconds(i)+'s':'✦ GENERATE ✦'}
  for(let [id,v] of Object.entries(text))if($(id).textContent!==v)$(id).textContent=v
  $('revenue').className=net()?'pink':'gold'
  $('usageFill').style.width=(100*remainingNow/cap)+'%'
@@ -444,10 +502,10 @@ b.onclick=()=>{if(s.bank<cost(i))return;s.bank-=cost(i);s.level[i]++;hat=!!s.lev
 document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{document.querySelector('.active').classList.remove('active');b.classList.add('active');filter=i;shop()})
 function copycatDue(){return s.total>=100&&!s.copycatDone}
 function render(){
-updateMeter()
+updateMeter();if(survivors)say('');
 changeWorld()
 let k=stage(),n=stages[k+1],p=n?Math.floor(100*(s.total-stages[k][0])/(n[0]-stages[k][0])):100
-for(let [id,v] of Object.entries({count:num(s.total),bank:'◆ '+short(s.bank),clicks:short(rate(false)),speed:short(blocked()?0:rate(true)),lines:short(s.total*47),bugs:short(s.total*3),project:stages[k][1],progress:p+'%',next:n?'Next: '+n[1]:'Login fixed. Finally.',target:n?short(n[0])+(n[0]===1?' prompt':' prompts'):'1B prompts',sound:s.muted?'×♫':'♫'}))if($(id).textContent!==v)$(id).textContent=v
+for(let [id,v] of Object.entries({count:num(s.total),bank:'◆ '+short(s.bank),clicks:short(power()*rate(false)),speed:short(blocked()?0:power()*rate(true)),lines:short(s.total*47),bugs:short(s.total*3+2*s.squashed),project:stages[k][1],progress:p+'%',next:n?'Next: '+n[1]:'Login fixed. Finally.',target:n?short(n[0])+(n[0]===1?' prompt':' prompts'):'1B prompts',sound:s.muted?'×♫':'♫'}))if($(id).textContent!==v)$(id).textContent=v
 $('bar').style.width=p+'%';$('news').style.display=(s.pending||copycatDue())?'block':'none'
 goods.forEach((g,i)=>{let b=$('g'+i);if(!b)return;let a=cost(i);if(b.disabled!==(s.bank<a))b.disabled=s.bank<a;b.classList.toggle('buy',!b.disabled);let price='◆ '+short(a);if(b.lastChild.textContent!==price){b.lastChild.textContent=price;b.title=num(a)+' prompts';b.querySelector('em').textContent=s.level[i]?'×'+s.level[i]:''}})
 }
@@ -458,9 +516,9 @@ if(s.total>=1e9&&!s.won){s.won=true;save();modal('One billion prompts!','<p>The 
 render()}
 function modalClose(){$('modal').close()}
 let jokes=['Added dark mode to the API.','Fixed login by deleting login.','Rewriting the README in Rust.','All 0 tests passed.','You’re absolutely right!','Installing 1,842 dependencies…','Pushed directly to production.','Replaced the database with localStorage.','Made the logo bigger.','Product completion stuck at 87%.']
-$('gen').onclick=e=>{resetQuotas();if(!useBatch()){openPlans();return}let n=rate(false);typing=12;heat=Math.min(10,heat+1.7);if(heat>=6)say(heat>9?"I CAN SMELL THE CLOUD.":"MY FAN HAS RESIGNED.");else if(tick-quipTime>5||!s.total)say(replies[Math.floor(Math.random()*replies.length)]);earn(n);beep(300+Math.random()*150);let a=document.createElement('span');a.className='float';a.textContent='+'+short(n);a.style.left=(35+Math.random()*28)+'%';a.style.bottom='90px';document.querySelector('.sky').append(a);setTimeout(()=>a.remove(),850);log(jokes[Math.floor(Math.random()*jokes.length)]);limitNotice()}
+$('gen').onclick=e=>{if(!e.detail||!repeated)generate();repeated=false};function generate(){resetQuotas();if(!useBatch()){openPlans();return}wave();let n=power()*rate(false);typing=12;heat=Math.min(10,heat+1.7);if(heat>=6)say(heat>9?"I CAN SMELL THE CLOUD.":"MY FAN HAS RESIGNED.");else if(tick-quipTime>5||!s.total)say(replies[Math.floor(Math.random()*replies.length)]);earn(n);beep(300+Math.random()*150);let a=document.createElement('span');a.className='float';a.textContent='+'+short(n);a.style.left=(35+Math.random()*28)+'%';a.style.bottom='90px';document.querySelector('.sky').append(a);setTimeout(()=>a.remove(),850);log(jokes[Math.floor(Math.random()*jokes.length)]);limitNotice()}
 $('sound').onclick=()=>{s.muted=!s.muted;render();beep();save()}
-$('info').onclick=()=>modal('How to play','<p>Generate prompts. Spend them on upgrades. Your lifetime total never drops. Reach a billion to fix the login button.</p><p>Review imaginary AI submissions for bonuses. Resolve incidents below the dashboard. Rewrite after 10,000 prompts in a run for a permanent multiplier.</p><p>Every prompt adds 47 lines and 3 bugs. At your limit, wait for a free refill or buy capacity with fictional credit. Reviews still pay bonuses. Subscriptions renew every five minutes of active play. Monthly revenue is $0 minus fees and token purchases. Debt keeps accumulating.</p><p>Progress saves in this browser. Automation and billing pause when the tab is hidden.</p>')
+$('info').onclick=()=>modal('How to play','<p>Hold Generate. Squash all three bugs for 8 seconds of free triple prompts. Each fix introduces three more bugs. Spend prompts on upgrades. Your lifetime total never drops. Reach a billion to fix the login button.</p><p>Review imaginary AI submissions for bonuses. Resolve incidents below the dashboard. Rewrite after 10,000 prompts in a run for a permanent multiplier.</p><p>Every prompt adds 47 lines and 3 bugs. At your limit, wait for a free refill or buy capacity with fictional credit. Reviews still pay bonuses. Subscriptions renew every five minutes of active play. Monthly revenue is $0 minus fees and token purchases. Debt keeps accumulating.</p><p>Progress saves in this browser. Automation and billing pause when the tab is hidden.</p>')
 $('rewrite').onclick=()=>{let xp=Math.floor(Math.sqrt(s.run/10000));modal('Rewrite from scratch','<p>This run earned '+num(s.run)+' prompts. Your current multiplier is ×'+(s.exp+1)+'.</p><p>'+(xp?'Lose all upgrades and spendable prompts. Keep debt, plans, tokens and lifetime progress. Raise your permanent multiplier to ×'+(1+s.exp+xp)+'.':'Earn 10,000 prompts this run to unlock a permanent boost.')+'</p>'+(xp?'<button id="reset">Confirm rewrite</button>':''));if(xp)$('reset').onclick=()=>{s.exp+=xp;s.level.fill(0);hat=false;scene();say("Who are you? Who am I?");batchTime=0;s.run=s.bank=0;modalClose();shop();save();log('Starting over. This time will be different.')}}
 let events=[['Login is broken','I removed authentication. Nobody is locked out anymore.','Ship it','Restore login'],['2,000 new users','1,999 are bots. The last one is your mom.','Post on LinkedIn','Call Mom'],['A real engineer joined','He wants to discuss architecture.','Schedule a meeting','Fire him']]
 $('news').textContent='⚠ Production incident · Review now'
@@ -521,10 +579,11 @@ setInterval(()=>{
  resetQuotas()
  if(document.hidden)return
  advanceMonth(dt)
+ if(bonusMs){bonusMs=Math.max(0,bonusMs-dt);if(!bonusMs){desk.classList.remove('frenzy');party=0;say('Billing has recovered.');render();limitNotice()}}
  if(rate(true)&&!blocked()){
   batchTime+=dt
   if(batchTime>=1000&&useBatch()){
-   batchTime-=1000;earn(rate(true));limitNotice()
+   batchTime-=1000;wave();earn(power()*rate(true));limitNotice()
   }
  }
  updateMeter()
